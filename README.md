@@ -162,3 +162,26 @@ SafeChat uses different Data Structures and Algorithms to moderate messages effi
 
 The current version uses predefined restricted words and basic repeated-word detection. It is a rule-based Java application and does not currently use machine learning or advanced AI moderation.
 
+## Java Class Responsibilities
+
+### 1. Main.java
+- Acts as the main entry point of the application.
+- Coordinates message processing, restricted-word detection, spam detection, and risk analysis.
+- Displays the final moderation result.
+
+### 2. MessageProcessor.java
+- Converts messages into lowercase.
+- Removes unnecessary special characters.
+- Splits the processed message into words.
+
+### 3. WordFilter.java
+- Uses a HashSet to store predefined restricted words.
+- Checks whether the message contains restricted words.
+
+### 4. SpamDetector.java
+- Uses a window-based approach to detect three consecutive identical words.
+- Identifies repeated-word spam patterns.
+
+### 5. RiskAnalyzer.java
+- Uses the Prefix Sum technique to calculate the total risk score.
+- Classifies messages into Low Risk, Medium Risk, or High Risk.
