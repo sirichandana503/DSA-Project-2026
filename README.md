@@ -148,3 +148,17 @@ The SafeChat system consists of five Java classes.
 
 User Input → Message Processing → Restricted Word Detection → Spam Detection → Risk Analysis → Final Moderation Result
 
+## Algorithmic Approach
+
+SafeChat uses different Data Structures and Algorithms to moderate messages efficiently.
+
+1. **Message Normalization:** Converts the input into lowercase text and removes unnecessary special characters.
+2. **HashSet Searching:** Uses a HashSet to check whether message words match predefined restricted words.
+3. **Sliding Window:** Checks consecutive words to identify repeated-word spam patterns.
+4. **Prefix Sum:** Helps calculate cumulative risk values.
+5. **Final Classification:** Uses the detected patterns and risk score to produce the moderation result.
+
+## Project Scope
+
+The current version uses predefined restricted words and basic repeated-word detection. It is a rule-based Java application and does not currently use machine learning or advanced AI moderation.
+
