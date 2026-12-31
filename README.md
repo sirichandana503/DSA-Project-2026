@@ -121,4 +121,18 @@ Final Status: SPAM MESSAGE
 
 
 \*\*Section:\*\* 14
+## Safe Message Test Case
+
+**Input:** `Hello everyone welcome to SafeChat`
+
+**Expected Output:**
+
+```text
+Processed Message: hello everyone welcome to safechat
+Restricted Word Found: false
+Spam Detected: false
+Risk Score: 0
+Risk Level: Low Risk
+Final Status: SAFE MESSAGE
+```
 
