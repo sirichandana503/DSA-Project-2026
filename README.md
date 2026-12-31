@@ -56,3 +56,69 @@ SafeChat is a Java-based message moderation system that detects predefined inapp
 
 Section: 14
 
+\## How to Run the Project
+
+
+
+\*\*1. Compile the Java files\*\*
+
+
+
+```cmd
+
+javac -d bin src\\\*.java
+
+```
+
+
+
+\*\*2. Run the project\*\*
+
+
+
+```cmd
+
+java -cp bin Main
+
+```
+
+
+
+\## Sample Output
+
+
+
+\*\*Input:\*\* `hello hello hello`
+
+
+
+```text
+
+Processed Message: hello hello hello
+
+Restricted Word Found: false
+
+Spam Detected: true
+
+Risk Score: 3
+
+Risk Level: Low Risk
+
+Final Status: SPAM MESSAGE
+
+```
+
+
+
+\## Project Team
+
+
+
+\- K. Keerthi Sagar – 2620030018
+
+\- Chinthapalli Siri Chandana – 2620030346
+
+
+
+\*\*Section:\*\* 14
+
