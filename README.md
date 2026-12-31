@@ -1,171 +1,99 @@
-\# SafeChat – Message Moderation System
+# SAFECHAT – MESSAGE MODERATION SYSTEM
 
+## Project Overview
 
+SafeChat is a Java-based Message Moderation System designed to identify inappropriate messages and repeated-word spam patterns.
 
-\## Project Description
+The system processes user messages, checks predefined restricted words, detects spam, calculates a risk score, and displays the final moderation result.
 
-SafeChat is a Java-based message moderation system that detects predefined inappropriate words and repeated-word spam patterns in user messages.
+## Team Members
 
+1. K. Keerthi Sagar – 2620030018
+2. Chinthapalli Siri Chandana – 2620030346
 
+**Section:** 14
 
-\## Features
+## Objectives
 
-\- Message processing and normalization.
+- Identify inappropriate words in user messages.
+- Detect repeated-word spam patterns.
+- Calculate a risk score for messages.
+- Classify messages based on moderation rules.
+- Provide a simple and understandable moderation system.
 
-\- Restricted word detection using HashSet.
+## Technologies Used
 
-\- Repeated-word spam detection.
+- Programming Language: Java
+- IDE: Visual Studio Code
+- Version Control: Git and GitHub
+- Data Structures: HashSet and Arrays
+- Algorithms: Sliding Window and Prefix Sum
 
-\- Risk score calculation using Prefix Sum.
+## Key Features
 
-\- Automatic moderation result.
+1. Message normalization.
+2. Restricted-word detection.
+3. Repeated-word spam detection.
+4. Risk score calculation.
+5. Risk level classification.
+6. Final moderation result.
 
-
-
-\## Technologies Used
-
-\- Java
-
-\- HashSet
-
-\- Arrays and Strings
-
-\- Prefix Sum
-
-\- Sliding Window
-
-
-
-\## Project Structure
-
-\- src/ – Java source files.
-
-\- bin/ – Compiled class files.
-
-\- doc/ – Project abstract.
-
-
-
-\## Team Members
-
-1\. K. Keerthi Sagar – 2620030018
-
-2\. Chinthapalli Siri Chandana – 2620030346
-
-
-
-Section: 14
-
-\## How to Run the Project
-
-
-
-\*\*1. Compile the Java files\*\*
-
-
-
-```cmd
-
-javac -d bin src\\\*.java
-
-```
-
-
-
-\*\*2. Run the project\*\*
-
-
-
-```cmd
-
-java -cp bin Main
-
-```
-
-
-
-\## Sample Output
-
-
-
-\*\*Input:\*\* `hello hello hello`
-
-
+## Folder Structure
 
 ```text
-
-Processed Message: hello hello hello
-
-Restricted Word Found: false
-
-Spam Detected: true
-
-Risk Score: 3
-
-Risk Level: Low Risk
-
-Final Status: SPAM MESSAGE
-
+DSA-Project-2026/
+│
+├── src/
+│   ├── Main.java
+│   ├── MessageProcessor.java
+│   ├── WordFilter.java
+│   ├── SpamDetector.java
+│   └── RiskAnalyzer.java
+│
+├── bin/
+│   ├── Main.class
+│   ├── MessageProcessor.class
+│   ├── WordFilter.class
+│   ├── SpamDetector.class
+│   └── RiskAnalyzer.class
+│
+├── doc/
+│   └── Abstract.pdf
+│
+└── README.md
 ```
-
-
-
-\## Project Team
-
-
-
-\- K. Keerthi Sagar – 2620030018
-
-\- Chinthapalli Siri Chandana – 2620030346
-
-
-
-\*\*Section:\*\* 14
-## Safe Message Test Case
-
-**Input:** `Hello everyone welcome to SafeChat`
-
-**Expected Output:**
-
-```text
-Processed Message: hello everyone welcome to safechat
-Restricted Word Found: false
-Spam Detected: false
-Risk Score: 0
-Risk Level: Low Risk
-Final Status: SAFE MESSAGE
-```## Project Architecture
-
-The SafeChat system consists of five Java classes.
-
-1. **Main.java** – Takes user input and displays the moderation result.
-2. **MessageProcessor.java** – Converts messages to lowercase, removes special characters and splits words.
-3. **WordFilter.java** – Checks for predefined restricted words using HashSet.
-4. **SpamDetector.java** – Detects three consecutive repeated words.
-5. **RiskAnalyzer.java** – Calculates the risk score and determines the risk level.
-
-## Processing Flow
-
-User Input → Message Processing → Restricted Word Detection → Spam Detection → Risk Analysis → Final Moderation Result
 
 ## Algorithmic Approach
 
-SafeChat uses different Data Structures and Algorithms to moderate messages efficiently.
+### 1. Message Normalization
+- Converts the message into lowercase.
+- Removes unnecessary special characters.
+- Splits the processed message into individual words.
 
-1. **Message Normalization:** Converts the input into lowercase text and removes unnecessary special characters.
-2. **HashSet Searching:** Uses a HashSet to check whether message words match predefined restricted words.
-3. **Sliding Window:** Checks consecutive words to identify repeated-word spam patterns.
-4. **Prefix Sum:** Helps calculate cumulative risk values.
-5. **Final Classification:** Uses the detected patterns and risk score to produce the moderation result.
+### 2. Restricted Word Detection
+- Uses a HashSet to store predefined restricted words.
+- Checks each word against the HashSet.
+- Identifies messages containing restricted words.
 
-## Project Scope
+### 3. Spam Detection
+- Uses a window-based approach.
+- Checks for three consecutive identical words.
+- Identifies repeated-word spam patterns.
 
-The current version uses predefined restricted words and basic repeated-word detection. It is a rule-based Java application and does not currently use machine learning or advanced AI moderation.
+### 4. Risk Score Calculation
+- Uses the Prefix Sum technique.
+- Calculates the cumulative risk score from individual word risk values.
+- Determines the overall risk level.
+
+### 5. Final Classification
+- Displays the moderation result based on restricted-word and spam detection.
+- Displays the calculated risk score and risk level.
 
 ## Java Class Responsibilities
 
 ### 1. Main.java
 - Acts as the main entry point of the application.
+- Accepts user input.
 - Coordinates message processing, restricted-word detection, spam detection, and risk analysis.
 - Displays the final moderation result.
 
@@ -185,3 +113,93 @@ The current version uses predefined restricted words and basic repeated-word det
 ### 5. RiskAnalyzer.java
 - Uses the Prefix Sum technique to calculate the total risk score.
 - Classifies messages into Low Risk, Medium Risk, or High Risk.
+
+## Project Architecture
+
+### System Workflow
+
+```text
+                 USER
+                   |
+                   v
+               Main.java
+                   |
+                   v
+          MessageProcessor.java
+                   |
+                   v
+             Split Message
+                   |
+                   v
+               Main.java
+                   |
+          +--------+--------+
+          |        |        |
+          v        v        v
+      WordFilter  SpamDetector  Risk Values
+          |        |        |
+          +--------+        |
+                   |        |
+                   v        v
+                 Main.java
+                   |
+                   v
+              RiskAnalyzer
+                   |
+                   v
+           Risk Score and Level
+                   |
+                   v
+              Main.java
+                   |
+                   v
+          Moderation Result
+```
+
+### Module Interaction
+
+1. **Main.java:** Accepts user input and coordinates all modules.
+2. **MessageProcessor.java:** Normalizes the message and splits it into words.
+3. **WordFilter.java:** Checks for predefined restricted words using HashSet.
+4. **SpamDetector.java:** Detects three consecutive identical words.
+5. **Main.java:** Creates risk values based on restricted words and spam detection.
+6. **RiskAnalyzer.java:** Calculates the total risk score using Prefix Sum and determines the risk level.
+7. **Final Output:** Main.java displays the moderation result, risk score, and risk level.
+
+## Risk Classification
+
+| Risk Score | Risk Level |
+|---|---|
+| 0–4 | Low Risk |
+| 5–9 | Medium Risk |
+| 10 and above | High Risk |
+
+## Project Scope
+
+The current version uses predefined restricted words and basic repeated-word detection. It is a rule-based Java application and does not use machine learning or advanced AI moderation techniques.
+
+## How to Run the Project
+
+1. Clone the GitHub repository.
+2. Open the project folder.
+3. Compile the Java source files.
+4. Run the Main class.
+
+### Commands
+
+```cmd
+javac -d bin src\*.java
+java -cp bin Main
+```
+
+## Future Enhancements
+
+- Add a larger restricted-word database.
+- Improve spam detection techniques.
+- Introduce more advanced message analysis.
+- Develop a graphical user interface.
+- Explore machine-learning-based moderation.
+
+## Conclusion
+
+SafeChat demonstrates how Java programming, data structures, and algorithms can be used to build a basic message moderation system. It combines message processing, restricted-word detection, spam detection, and risk analysis to identify potentially inappropriate messages.
