@@ -134,5 +134,17 @@ Spam Detected: false
 Risk Score: 0
 Risk Level: Low Risk
 Final Status: SAFE MESSAGE
-```
+```## Project Architecture
+
+The SafeChat system consists of five Java classes.
+
+1. **Main.java** – Takes user input and displays the moderation result.
+2. **MessageProcessor.java** – Converts messages to lowercase, removes special characters and splits words.
+3. **WordFilter.java** – Checks for predefined restricted words using HashSet.
+4. **SpamDetector.java** – Detects three consecutive repeated words.
+5. **RiskAnalyzer.java** – Calculates the risk score and determines the risk level.
+
+## Processing Flow
+
+User Input → Message Processing → Restricted Word Detection → Spam Detection → Risk Analysis → Final Moderation Result
 
